@@ -1,19 +1,17 @@
-# Configure the GitHub repository and authentication before using /admin.
+
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-WEBSITE-REPOSITORY
+  repo: kuriajm/smiles-without-boarders
   branch: main
-  # Configure a GitHub OAuth provider for Decap CMS and add its URL here:
-  # base_url: https://YOUR-OAUTH-SERVER
-  # auth_endpoint: auth
+
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
-site_url: "https://YOUR-DOMAIN"
-display_url: "https://YOUR-DOMAIN"
+
 slug:
   encoding: "ascii"
   clean_accents: true
   sanitize_replacement: "-"
+
 collections:
   - name: "news"
     label: "News & Stories"
@@ -28,13 +26,56 @@ collections:
             widget: "list"
             summary: "{{fields.title}} — {{fields.date}}"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "URL slug", name: "slug", widget: "string", hint: "Short URL name, e.g. learners-celebrate-graduation" }
-              - { label: "Publication date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
-              - { label: "Author", name: "author", widget: "string", default: "Smiles Without Boarders" }
-              - { label: "Category", name: "category", widget: "select", options: ["Education", "Skills & livelihoods", "Community health", "Community stories", "Partnerships", "Announcements"] }
-              - { label: "Short summary", name: "excerpt", widget: "text" }
-              - { label: "Featured image", name: "image", widget: "image", required: false }
-              - { label: "Image description (alt text)", name: "image_alt", widget: "string", required: false }
-              - { label: "Article content", name: "body", widget: "markdown" }
-              - { label: "Published", name: "published", widget: "boolean", default: false }
+              - label: "Title"
+                name: "title"
+                widget: "string"
+
+              - label: "URL slug"
+                name: "slug"
+                widget: "string"
+                hint: "Short URL name, e.g. learners-celebrate-graduation"
+
+              - label: "Publication date"
+                name: "date"
+                widget: "datetime"
+                date_format: "YYYY-MM-DD"
+                time_format: false
+
+              - label: "Author"
+                name: "author"
+                widget: "string"
+                default: "Smiles Without Boarders"
+
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - "Education"
+                  - "Skills & livelihoods"
+                  - "Community health"
+                  - "Community stories"
+                  - "Partnerships"
+                  - "Announcements"
+
+              - label: "Short summary"
+                name: "excerpt"
+                widget: "text"
+
+              - label: "Featured image"
+                name: "image"
+                widget: "image"
+                required: false
+
+              - label: "Image description (alt text)"
+                name: "image_alt"
+                widget: "string"
+                required: false
+
+              - label: "Article content"
+                name: "body"
+                widget: "markdown"
+
+              - label: "Published"
+                name: "published"
+                widget: "boolean"
+                default: false
